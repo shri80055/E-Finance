@@ -1,0 +1,12 @@
+Technical Implementation Overview
+For the finance dashboard, I implemented a responsive sidebar that hides on smaller screens (≤600px) and toggles on button click. The main challenge was ensuring smooth transitions while keeping the UI intuitive.
+
+I used CSS media queries to hide the sidebar on smaller screens and CSS transitions for smooth animations. The sidebar is set to transform: translateX(-100%) initially and slides in when the active class is added. The main-content shifts dynamically when the sidebar opens.
+
+For interactivity, I used Vanilla JavaScript instead of external libraries to keep the project lightweight. The toggleBtn event listener toggles the active class on the sidebar and main content.
+
+Libraries used:
+✅ Bootstrap Icons – For scalable, lightweight icons.
+✅ Bootstrap Grid System – For flexible layouts.
+
+This approach ensures an efficient, lightweight, and responsive dashboard with a smooth user experience.

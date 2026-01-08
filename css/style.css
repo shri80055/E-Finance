@@ -1,0 +1,261 @@
+/* General Styling */
+body {
+    display: flex;
+    background: #EFEFF0;
+    min-height: 100vh;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.logo-txt a {
+    text-decoration: none;
+    color: #003366;
+    font-size: 26px;
+    font-weight: 700;
+}
+
+.logo-img {
+    width: 70px;
+    height: 40px;
+}
+
+/* Sidebar Styling */
+.sidebar {
+    width: 250px;
+    height: 100vh;
+    transition: transform 0.3s ease-in-out, width 0.3s ease-in-out;
+    background-color: #fff;
+    color: #003366;
+    padding-top: 20px;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+   
+}
+
+/* ===== FIX: Desktop collapse using SAME class as JS ===== */
+.sidebar.active {
+    width: 80px;
+}
+
+.sidebar .nav-link {
+    color: #003366;
+    display: flex;
+    align-items: center;
+    padding: 12px 15px;
+    border-radius: 4px;
+    transition: background 0.3s, padding-left 0.3s;
+}
+
+.sidebar .nav-link i {
+    margin-right: 35px;
+    font-size: 18px;
+}
+
+/* ===== FIX: Hide text when sidebar is collapsed ===== */
+.sidebar.active .nav-link span {
+    display: none;
+}
+
+.sidebar.active .flex-box span {
+    display: none;
+}
+
+.sidebar .nav-link:hover {
+    background-color: #CFE7FF;
+    color: #003366;
+    padding-left: 20px;
+}
+
+/* Active Page Styling */
+.sidebar .nav-link.active {
+    background-color: #CFE7FF;
+    color: #003366;
+    border-right: 5px solid #003366;
+    font-weight: bold;
+}
+
+/* Content Area */
+.content {
+    flex-grow: 1;
+    transition: margin-left 0.3s ease-in-out;
+}
+
+/* ===== FIX: Main content shift ===== */
+.main-content {
+    transition: margin-left 0.3s ease-in-out;
+}
+
+.main-content.active {
+}
+
+/* Header Styling */
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 20px 0 20px;
+    background-color: #fff;
+    border-bottom: 2px solid #fff;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+/* Left Section */
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.toggle-btn {
+    font-size: 24px;
+    cursor: pointer;
+    color: #003366;
+}
+
+.toggle-btn:hover {
+    color: #001f4d;
+}
+
+/* Search Bar */
+.search-bar {
+    width: 450px;
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+/* Right Section */
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.user-name {
+    font-size: 18px;
+    color: #003366;
+    font-weight: 600;
+}
+
+.user-designation {
+    margin-top: -20px;
+    font-size: 16px;
+    font-weight: 500;
+    color: #49627a;
+}
+
+.user-img {
+    height: 50px;
+    width: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* Cards */
+.crd {
+    height: 400px;
+    background: #fff;
+    border-top-left-radius: 20px;
+    border-bottom-right-radius: 20px;
+}
+
+.crd-count {
+    background: white;
+    padding: 10px;
+    border-top-left-radius: 20px;
+    border-bottom-right-radius: 20px;
+    display: flex;
+    align-items: center;
+}
+
+.sm-box {
+    height: 50px;
+    width: 50px;
+    border-radius: 20px 20px 5px 5px;
+    background-color: #CFE7FF;
+    color: #003366;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 20px;
+}
+
+.crd-count h5,
+.crd-count p {
+    margin: 0;
+}
+
+.ms-3 {
+    margin-left: 15px;
+}
+
+.chart-container {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Logout */
+.sidebar .logout-btn {
+    margin-top: auto;
+    background-color: #f8f9fa;
+    color: #dc3545;
+}
+
+.sidebar .logout-btn:hover {
+    background-color: #dc3545;
+    color: #fff;
+}
+
+/* Footer */
+.footer {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    text-align: center;
+}
+
+.crd-hed {
+    display: flex;
+    color: #003366;
+    justify-content: space-between;
+}
+
+.bg-lit {
+    background: #54aaff;
+}
+
+.bg-drk {
+    background: #003366;
+}
+
+/* ================= MOBILE ================= */
+@media (max-width: 768px) {
+
+    .main-content.active {
+        margin-left: 250px;
+    }
+
+    .sidebar {
+        transform: translateX(-100%);
+        position: absolute;
+        z-index: 1000;
+    }
+
+    .sidebar.active {
+        transform: translateX(0);
+        width: 250px;
+    }
+}
+
+@media only screen and (max-width: 600px) {
+    .search-bar,
+    .bi-bell,
+    .user-details {
+        display: none;
+    }
+
+    .col-md-3,
+    .col-md-4 {
+        margin-bottom: 10px;
+    }
+}

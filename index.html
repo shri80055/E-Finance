@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Finance Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="./css/style.css" type="text/css" rel="stylesheet">
+    <script src="./js/script.js" type="text/JavaScript"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script> <!-- Chart.js CDN -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <div class="sidebar d-flex flex-column" id="sidebar">
+        <div class="flex-box my-3"><img src="./Image/logo.png" class="logo-img" alt="logo image" /><span class="logo-txt"> <a href="#">e-Finance</a></span></div>                                                                                                                                  
+        <ul class="nav nav-pills flex-column">
+            <li class="nav-item py-1">
+                <a href="#" class="nav-link active">
+                    <i class="bi bi-house-door"></i> <span>Dashboard</span>
+                </a>
+            </li>
+            <li class="nav-item py-1">
+                <a href="#" class="nav-link">
+                    <i class="bi bi-graph-up-arrow"></i> <span>Portfolio</span>
+                </a>
+            </li>
+            <li class="nav-item py-1">
+                <a href="#" class="nav-link">
+                    <i class="bi bi-cash-coin"></i> <span>Invesments</span>
+                </a>
+            </li>
+            <li class="nav-item py-1">
+                <a href="#" class="nav-link">
+                    <i class="bi bi-bar-chart"></i> <span>Reports</span>
+                </a>
+            </li>
+            <li class="nav-item py-1">
+                <a href="#" class="nav-link">
+                    <i class="bi bi-wallet"></i> <span>Transactions</span>
+                </a>
+            </li>
+            <li class="nav-item py-1">
+                <a href="#" class="nav-link">
+                    <i class="bi bi-gear"></i> <span>Settings</span>
+                </a>
+            </li>
+            <li class="nav-item py-1">
+                <a href="#" class="nav-link">
+                    <i class="bi bi-info-square"></i> <span>Help</span>
+                </a>
+            </li>
+        </ul>
+        <!-- Logout button fixed at the bottom -->
+    <ul class="nav nav-pills flex-column mt-auto">
+        <li class="nav-item py-1">
+            <a href="#" class="nav-link logout-btn">
+                <i class="bi bi-box-arrow-left"></i> <span>Logout</span>
+            </a>
+        </li>
+    </ul>
+
+    </div>
+
+    <!-- Main Content -->
+    <div class="content main-content">
+        <div class="container-fluid">
+            <div class="header">
+                <div class="header-left">
+                    <div class="toggle-btn" id="toggleBtn">
+                        <i class="bi bi-list"></i>
+                    </div>
+                    <input type="search" placeholder="Please Enter..." class="form-control search-bar"/>
+                </div>
+    
+                <div class="header-right">  
+                    <i class="bi bi-bell"></i>
+                    <div class="user-details px-5">
+                        <p class="user-name pt-2">Abhijeet Bagal</p>
+                        <p class="user-designation">Associate Manager</p>
+                    </div>
+                    <img src="./Image/USER.jpg" class="user-img">
+                </div>
+            </div>  
+        </div>                                                                      
+
+        <!-- Dashboard Content -->
+       <!-- Dashboard Content -->
+<div class="container-fluid mt-2 ">
+    <div class="row gx-2">
+        <div class="col-md-3 col-sm-12">
+            <div class="crd-count shadow p-3 d-flex align-items-center">
+                <div class="sm-box d-flex justify-content-center align-items-center">
+                    <i class="bi bi-bank"></i>
+                </div>
+                <div class="ms-3">
+                    <h5>&#8377;5,00,000</h5>
+                    <p>Overall Portfolio Value</p>
+                    
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-12">
+            <div class="crd-count shadow p-3 d-flex align-items-center">
+                <div class="sm-box d-flex justify-content-center align-items-center">
+                    <i class="bi bi-cash-coin"></i>
+                </div>
+                <div class="ms-3">
+                    <h5>&#8377;1,20,000</h5>
+                    <p>Return on Investment (ROI)</p>
+                    
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-12">
+            <div class="crd-count shadow p-3 d-flex align-items-center">
+                <div class="sm-box d-flex justify-content-center align-items-center">
+                    <i class="bi bi-bank"></i>
+                </div>
+                <div class="ms-3">
+                    <h5>&#8377;50,00,000</h5>
+                    <p>Net Income</p>
+                    
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-12">
+            <div class="crd-count shadow p-3 d-flex align-items-center">
+                <div class="sm-box d-flex justify-content-center align-items-center">
+                    <i class="bi bi-cash-coin"></i>
+                </div>
+                <div class="ms-3">
+                    <h5>&#8377;1,50,000</h5> 
+                    <p>Risk Assessment</p>
+                                                 
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+        <div class="container-fluid mt-2">
+            <div class="row gx-2">
+                <!-- Pie Chart (Asset Allocation) -->
+                <div class="col-md-4 col-sm-12 col-sm-12">
+                    <div class="crd p-3 shadow">
+                        <!-- <h5 class="text-center">Asset Allocation</h5> -->
+                        <div class="crd-hed mb-2 p-2">
+                            <h5 class="text-left">Asset Allocation</h5>
+                            <button type="button" class="btn btn-sm btn-outline-dark">Export</button>
+                        </div>
+                        <canvas id="assetChart"></canvas>
+                    </div>
+                </div>
+    
+                <!-- Bar Chart (Expense Categories) -->
+                <div class="col-md-4 col-sm-12">
+                    <div class="crd p-3 shadow">
+                        <!-- <h5 class="text-center">Expense Categories</h5> -->
+                        <div class="crd-hed mb-2 p-2">
+                            <h5 class="text-left">Expense Categories</h5>
+                            <button type="button" class="btn btn-sm btn-outline-dark">Export</button>
+                        </div>
+                        <canvas id="expenseChart"></canvas>
+                    </div>
+                </div>
+    
+                <!-- Multi-Line Chart (Performance) -->
+                <div class="col-md-4 col-sm-12">
+                    <div class="crd p-3 shadow">
+                        <!-- <h5 class="text-center">Performance Over Time</h5> -->
+                        <div class="crd-hed mb-2 p-2">
+                            <h5 class="text-left">Performance Over Time</h5>
+                            <button type="button" class="btn btn-sm btn-outline-dark">Export</button>
+                        </div>
+                        <canvas id="performanceChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="container-fluid mt-2">
+            <div class="row gx-2">
+                <!-- Portfolio Performance (Line/Area Chart) -->
+                <div class="col-md-4 col-sm-12">
+                    <div class="crd p-3 shadow">
+                        <!-- <h5 class="text-center mb-4">📈 Portfolio Performance Over Time</h5> -->
+                        <div class="crd-hed mb-2 p-2">
+                            <h5 class="text-left">Portfolio Performance Over Time</h5>
+                            <button type="button" class="btn btn-sm btn-outline-dark">Export</button>
+                        </div>
+    
+                    <!-- Dropdown for Timeframes -->
+                    <div class="mb-3">
+                        <label for="timeframe" class="form-label"><strong>Select Timeframe:</strong></label>
+                        <select id="timeframe" class="form-select">
+                            <option value="1M">1 Month</option>
+                            <option value="6M">6 Months</option>
+                            <option value="1Y" selected>1 Year</option>
+                            <option value="5Y">5 Years</option>
+                        </select>
+                    </div>
+
+                    <!-- Chart Container -->
+                    <div class="chart-container">
+                        <canvas id="portfolioChart"></canvas>
+                    </div>
+                    </div>
+                </div>
+    
+                <!-- Income vs. Expenses (Stacked Bar Chart) -->
+                <div class="col-md-4 col-sm-12">
+                    <div class="crd p-3 shadow">
+                        <!-- <h5 class="text-center">Income vs. Expenses</h5> -->
+                        <div class="crd-hed mb-2 p-2">
+                            <h5 class="text-left">Income vs. Expenses</h5>
+                            <button type="button" class="btn btn-sm btn-outline-dark">Export</button>
+                        </div>
+                        <canvas id="incomeExpenseChart"></canvas>
+                    </div>
+                </div>
+    
+                <!-- Risk Trend Analysis (Radar Chart) -->
+                <div class="col-md-4 col-sm-12">
+                    <div class="crd p-3 pt-0 shadow">
+                        <div class="crd-hed mb-2 p-2">
+                            <h5 class="text-left">Risk Trend Analysis</h5>
+                            <button type="button" class="btn btn-sm btn-outline-dark">Export</button>
+                        </div>
+                        <table class="table table-bordered table-striped">
+                            <thead class="table-dark">
+                                <tr>
+                                    <th>Month</th>
+                                    <th>Risk Level</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Jan</td>
+                                    <td>
+                                        <div class="progress">
+                                            <div class="progress-bar bg-lit" role="progressbar" style="width: 40%;">4</div>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Feb</td>
+                                    <td>
+                                        <div class="progress">
+                                            <div class="progress-bar bg-drk" role="progressbar" style="width: 60%;">6</div>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Mar</td>
+                                    <td>
+                                        <div class="progress">
+                                            <div class="progress-bar bg-lit" role="progressbar" style="width: 50%;">5</div>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Apr</td>
+                                    <td>
+                                        <div class="progress">
+                                            <div class="progress-bar bg-drk" role="progressbar" style="width: 70%;">7</div>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>May</td>
+                                    <td>
+                                        <div class="progress">
+                                            <div class="progress-bar bg-drk" role="progressbar" style="width: 80%;">8</div>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Jun</td>
+                                    <td>
+                                        <div class="progress">
+                                            <div class="progress-bar bg-lit" role="progressbar" style="width: 60%;">6</div>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+               
+        <!-- Footer -->
+        <div class="container-fluid">
+            <footer class="footer mt-auto py-3 bg-dark text-white">
+                <div class="container text-center">
+                    <span>© 2025 Shrikant Pardeshi. All rights reserved.</span>
+                </div>
+            </footer>
+    
+        </div>
+    </div>
+
+   
+
+    <script type="text/JavaScript">
+        document.addEventListener("DOMContentLoaded", function () {
+    const toggleBtn = document.getElementById("toggleBtn");
+    const sidebar = document.getElementById("sidebar");
+    const mainContent = document.querySelector(".main-content");
+
+    toggleBtn.addEventListener("click", function () {
+        sidebar.classList.toggle("active");
+        mainContent.classList.toggle("active");
+    });
+});                             
+        
+
+        // Active page change on click
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function() {
+                document.querySelectorAll('.nav-link').forEach(item => item.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+    </script>
+
+
+<script type="text/JavaScript">
+        // ================== Pie Chart (Asset Allocation) ==================
+        var ctx1 = document.getElementById('assetChart').getContext('2d');
+        var assetChart = new Chart(ctx1, {
+            type: 'pie',
+            data: {
+                labels: ['Stocks', 'Bonds', 'Real Estate', 'Crypto', 'Cash'],
+                datasets: [{
+                    data: [40, 20, 15, 10, 10], // Sample data
+                    backgroundColor: ['#003366', '#004488', '#336699', '#6699CC', '#001F4D'],
+                    borderColor: '#fff',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: 'right'
+                    }
+                }
+            }
+        });
+
+        // ================== Bar Chart (Expense Categories) ==================
+        var ctx2 = document.getElementById('expenseChart').getContext('2d');
+        var expenseChart = new Chart(ctx2, {
+            type: 'bar',
+            data: {
+                labels: ['Salaries', 'Marketing', 'Operational Costs', 'Software & Tools', 'Miscellaneous'],
+                datasets: [{
+                    label: 'Expenses (in ₹)',
+                    data: [5000, 2000, 3000, 1500, 1000], // Example data
+                    backgroundColor: ['#003366', '#004488', '#336699', '#6699CC', '#001F4D'],
+                    borderColor: '#ddd',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                },
+                plugins: {
+                    legend: {
+                        display: true
+                    }
+                }
+            }
+        });
+
+        // ================== Multi-Line Chart (Performance) ==================
+        var ctx3 = document.getElementById('performanceChart').getContext('2d');
+        var performanceChart = new Chart(ctx3, {
+            type: 'line',
+            data: {
+                labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'], // Sample months
+                datasets: [
+                    {
+                        label: 'Portfolio Value',
+                        data: [10000, 12000, 15000, 18000, 16000, 20000], // Example data
+                        borderColor: '#2196F3',
+                        backgroundColor: 'rgba(33, 150, 243, 0.2)',
+                        tension: 0.3,
+                        fill: true
+                    },
+                    {
+                        label: 'Income',
+                        data: [20000, 25000, 23000, 28000, 30000, 32000], // Example data
+                        borderColor: '#4CAF50',
+                        backgroundColor: 'rgba(76, 175, 80, 0.2)',
+                        tension: 0.3,
+                        fill: true
+                    },
+                    {
+                        label: 'Expenses',
+                        data: [5000, 4000, 3000, 2000, 7100, 8200], // Example data
+                        borderColor: '#F44336',
+                        backgroundColor: 'rgba(244, 67, 54, 0.2)',
+                        tension: 0.3,
+                        fill: true
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                },
+                plugins: {
+                    legend: {
+                        position: 'top'
+                    }
+                }
+            }
+        });
+
+
+
+          // ================== Portfolio Performance Over Time (Line/Area Chart) ==================
+           // Dummy Data for Different Timeframes
+    const dataSets = {
+        '1M': { labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4'], data: [5000, 5200, 5100, 5300] },
+        '6M': { labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'], data: [4000, 4500, 4800, 4700, 5000, 5200] },
+        '1Y': { labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], data: [4500, 4600, 4800, 5000, 5200, 5400, 5500, 5600, 5700, 5900, 6000, 6200] },
+        '5Y': { labels: ['2019', '2020', '2021', '2022', '2023', '2024'], data: [3000, 3500, 4000, 4500, 5000, 5500] }
+    };
+
+    // Get Chart Element
+    const ctx = document.getElementById('portfolioChart').getContext('2d');
+
+    // Initial Chart Setup
+    let portfolioChart = new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: dataSets['1Y'].labels,
+            datasets: [{
+                label: 'Portfolio Value (₹)',
+                data: dataSets['1Y'].data,
+                borderColor: '#003366',
+                backgroundColor: 'rgba(0, 51, 102, 0.2)',
+                borderWidth: 2,
+                fill: true,
+                tension: 0.3
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { display: true, labels: { font: { family: 'Montserrat' } } }
+            },
+            scales: {
+                x: { grid: { display: false } },
+                y: { beginAtZero: false, grid: { color: '#ddd' } }
+            }
+        }
+    });
+
+    // Update Chart on Timeframe Change
+    document.getElementById('timeframe').addEventListener('change', function() {
+        let selectedTimeframe = this.value;
+        portfolioChart.data.labels = dataSets[selectedTimeframe].labels;
+        portfolioChart.data.datasets[0].data = dataSets[selectedTimeframe].data;
+        portfolioChart.update();
+    });
+
+        // ================== Income vs. Expenses (Stacked Bar Chart) ==================
+        var ctx2 = document.getElementById('incomeExpenseChart').getContext('2d');
+        var incomeExpenseChart = new Chart(ctx2, {
+            type: 'bar',
+            data: {
+                labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                datasets: [
+                    {
+                        label: 'Income (₹)',
+                        data: [5000, 6000, 7000, 8000, 7500, 8200],
+                        backgroundColor: '#003366',
+                        borderColor: '#003366',
+                        borderWidth: 1
+                    },
+                    {
+                        label: 'Expenses (₹)',
+                        data: [3000, 4000, 3500, 4500, 4200, 4800],
+                        backgroundColor: '#6699CC ',
+                        borderColor: '#6699CC',
+                        borderWidth: 1
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    x: { stacked: true },
+                    y: { stacked: true, beginAtZero: true }
+                },
+                plugins: {
+                    legend: { position: 'top' }
+                }
+            }
+        });
+
+        // ================== Risk Trend Analysis (Radar Chart) ==================
+        // var ctx3 = document.getElementById('riskChart').getContext('2d');
+        // var riskChart = new Chart(ctx3, {
+        //     type: 'radar',
+        //     data: {
+        //         labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+        //         datasets: [{
+        //             label: 'Risk Level',
+        //             data: [4, 6, 5, 7, 8, 6], // Example risk values
+        //             borderColor: '#FF9800',
+        //             backgroundColor: 'rgba(255, 152, 0, 0.2)',
+        //             pointBackgroundColor: '#FF9800',
+        //             pointBorderColor: '#fff'
+        //         }]
+        //     },
+        //     options: {
+        //         responsive: true,
+        //         plugins: {
+        //             legend: { position: 'right' }
+        //         },
+        //         scales: {
+        //             r: { beginAtZero: true, suggestedMax: 10 }
+        //         }
+        //     }
+        // });
+
+
+</script>
+
+</body>
+</html>
